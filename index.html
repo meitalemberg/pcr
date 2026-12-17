@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לומדת PCR</title>
+<meta name="claude:search" content="לומדה אינטראקטיבית בעברית לתלמידי תיכון (ביוטכנולוגיה והנדסה גנטית) על PCR, RT-PCR ו-Real-Time PCR, בנויה מ-14 מסכים עם כפתורי הבא והקודם ופס התקדמות לפי פרקים. התלמיד צופה בהדמיה של ארבעה מחזורי שכפול שבה התחלים קובעים את גבולות הגן, מרכיב מבחנת PCR מאוירת, רואה גרף של הגידול המעריכי, מפענח ג׳ל תחת UV ובדיקת אבהות, משווה ביטוי גנים ב-RT-PCR, קורא ערכי CT של נבדקים, רואה הדמיה של גלאי SYBR Green ו-TaqMan ופותר מבחן בסגנון בגרות. עיצוב בגווני טורקיז כהה עם מגנטה ומנטה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1417);--ink:light-dark(#13222a,#e7f0f2);--mut:light-dark(#4b5e67,#a3b6bd);
+--line:light-dark(#d9e4e7,#25353c);--card:light-dark(#f2f7f8,#132127);--card2:light-dark(#e6f0f2,#192a31);
+--teal:#0b3d4a;--teal2:light-dark(#0f5263,#1d6a7d);--mint:#7ff0cc;--mag:#ff3d7f;--magH:#b80f50;--magB:#d6175f;--gold:#ffd84a;
+--magT:light-dark(#c8104f,#ff7aa6);--ok:light-dark(#0b7a55,#58e0ae);--bad:light-dark(#c8104f,#ff7aa6);
+--ease:cubic-bezier(.22,1,.36,1);--top:64px;--barh:74px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-color:var(--teal2) transparent;scroll-padding-top:calc(var(--top) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip;caret-color:var(--mag)}
+::selection{background:color-mix(in srgb,var(--mag) 28%,transparent)}
+h1,h2,h3{font-family:Rubik,Heebo,Arial,sans-serif;line-height:1.12;margin:0 0 .45em;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:20px;font-weight:600}
+h1:focus,h2:focus{outline:none}
+p{margin:0 0 .85em;max-width:68ch;text-wrap:pretty}
+b{font-weight:700}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.term{color:var(--magT);font-weight:700}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px;border-radius:6px}
+input[type=range]{direction:ltr;width:100%;accent-color:var(--mag);height:44px;margin:0}
+input[type=checkbox]{accent-color:var(--mag);width:20px;height:20px;margin:0;flex:none}
+svg text{font-family:Heebo,Arial,sans-serif}
+
+/* top bar with chapter progress */
+.top{position:sticky;top:0;z-index:10;background:var(--teal);color:#eaf6f4;display:flex;align-items:center;gap:clamp(12px,2.5vw,28px);padding:8px max(4vw,16px);min-height:var(--top);box-shadow:0 4px 18px rgba(4,28,35,.18)}
+.brand{font-family:Rubik,sans-serif;font-weight:700;font-size:19px;white-space:nowrap}
+.prog{flex:1;display:flex;gap:14px;align-items:flex-end}
+.ch{display:flex;flex-direction:column;gap:2px}
+.chn{font-size:13px;color:#9cc6c2;white-space:nowrap;transition:color .3s}
+.ch.cur .chn{color:#fff;font-weight:700}
+.segs{display:flex;gap:4px}
+.segs button{flex:1;min-width:14px;height:26px;padding:0;border:0;background:none;display:flex;align-items:center;border-radius:6px}
+.segs button::before{content:"";flex:1;height:6px;border-radius:3px;background:rgba(234,246,244,.2);transition:background .3s,height .3s}
+.segs button:hover::before{background:rgba(234,246,244,.45)}
+.segs button.seen::before{background:color-mix(in srgb,var(--mint) 70%,transparent)}
+.segs button.on::before{background:var(--mag);height:8px}
+.count{direction:ltr;font-size:14px;color:#cfe5e3;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.ch:not(.cur) .chn{visibility:hidden}.brand{display:none}.prog{gap:8px}}
+
+/* screens */
+.scr{display:none;min-height:calc(100dvh - var(--top) - var(--barh));padding:clamp(28px,4.5vw,56px) max(5vw,16px) calc(var(--barh) + 36px)}
+.scr.on{display:block;animation:enter .5s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+.in{max-width:1180px;margin-inline:auto}
+.lead{font-size:19px;color:var(--mut);max-width:64ch;margin-bottom:28px}
+.hero{background:var(--teal);color:#eaf6f4;color-scheme:dark}
+.hero .lead{color:#b9d9d6}
+.grid{display:grid;gap:22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.wide{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+@media(max-width:860px){.two,.wide{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:18px;padding:clamp(18px,2.4vw,26px)}
+.plate{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2vw,20px);box-shadow:0 10px 30px -18px rgba(11,61,74,.35)}
+.sub{margin-top:36px}
+
+/* buttons and chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;transition:background .2s,border-color .2s,transform .15s,opacity .2s}
+.btn:hover{border-color:var(--teal2)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--magB);border-color:var(--magB);color:#fff}
+.btn.pri:hover{background:var(--magH);border-color:var(--magH)}
+.btn:disabled{opacity:.38;cursor:default;transform:none}
+.btn svg{width:18px;height:18px;flex:none}
+.hero .btn:not(.pri){background:transparent;color:#eaf6f4;border-color:rgba(234,246,244,.45)}
+.hero .btn:not(.pri):hover{border-color:#eaf6f4}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:500;transition:background .2s,border-color .2s,color .2s}
+.chips button:hover{border-color:var(--teal2)}
+.chips button.on{background:var(--teal2);border-color:var(--teal2);color:#fff}
+
+/* result callouts */
+.res{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;font-weight:500;background:color-mix(in srgb,var(--ok) 11%,var(--bg));margin:0;max-width:none}
+.res::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;margin-top:2px;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6 7.4-8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.res.bad{background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.res.bad::before{background:var(--bad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 8l8 8M16 8l-8 8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.res.info{background:var(--card)}
+.res.info::before{background:var(--teal2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7.5' r='1.6' fill='white'/%3E%3Cpath d='M12 11v6.5' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.res.pop{animation:pop .45s var(--ease)}
+@keyframes pop{from{transform:scale(.97);opacity:.4}}
+
+/* intro simulation */
+.hgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.simbox{background:#082f3a;border-radius:20px;padding:14px;box-shadow:inset 0 0 0 1px rgba(127,240,204,.12)}
+#sim{width:100%;height:auto;display:block}
+#sim .gr{transform-box:fill-box;transform-origin:left;animation:grow 1.2s var(--ease) both}
+#sim .gl{transform-box:fill-box;transform-origin:right;animation:grow 1.2s var(--ease) both}
+#sim .fd{animation:fin .5s both}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 4px 2px;color:#cfe5e3}
+.key span{display:flex;align-items:center;gap:7px}.key i{width:24px;height:7px;border-radius:3px}
+.temp{font-family:Rubik,sans-serif;font-size:clamp(46px,6vw,68px);font-weight:700;line-height:1;color:var(--mint);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.stepn{font-family:Rubik,sans-serif;font-size:24px;font-weight:700;margin:8px 0 6px}
+#stepx{min-height:7.6em;color:#dcefec}
+.prof{display:flex;align-items:flex-end;gap:6px;height:84px;margin:8px 0 14px;direction:ltr}
+.prof span{flex:1;border-radius:8px 8px 0 0;background:#1d6577;color:#eaf6f4;font-size:14px;padding:4px 2px;text-align:center;transition:background .3s}
+.prof span.on{background:var(--magB)}
+.cnt{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px}
+.cnt b{font-family:Rubik,sans-serif;font-size:18px}
+.cnt p{margin:2px 0 0;color:#b9d9d6;font-size:15px}
+
+/* test tube */
+.tubebox svg{width:100%;max-width:340px;height:auto;display:block;margin-inline:auto}
+.tube .cmp{transition:opacity .45s var(--ease),transform .45s var(--ease);transform-box:fill-box;transform-origin:center}
+.tube .cmp.dim{opacity:.18}
+.tube .cmp.gone{opacity:0;transform:scale(.6)}
+.tube .cmp.hi{animation:pulseG 1.6s ease-in-out infinite}
+@keyframes pulseG{50%{opacity:.6}}
+.picks{display:grid;gap:8px}
+.picks button,.picks label{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);text-align:start;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s}
+.picks button:hover,.picks label:hover{border-color:var(--teal2)}
+.picks button.on{border-color:var(--teal2);background:var(--card)}
+.picks label:has(input:not(:checked)){background:var(--card);color:var(--mut)}
+.picks svg{width:34px;height:22px;flex:none}
+.desc{margin-top:14px}
+.desc h3{color:var(--magT);margin-bottom:.3em}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;list-style:none;margin:16px 0 0}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{background:var(--card);border-radius:16px;padding:16px}
+.steps b{display:block;font-family:Rubik,sans-serif;font-size:18px;margin-bottom:2px}
+.steps .t{display:block;font-family:Rubik,sans-serif;font-size:30px;font-weight:700;color:var(--magT);direction:ltr;text-align:right;line-height:1.1}
+
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
+th,td{text-align:start;padding:14px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Rubik,sans-serif;font-weight:600;font-size:17px;background:var(--card)}
+th:first-child{border-start-start-radius:14px}th:last-child{border-start-end-radius:14px}
+td:first-child{font-weight:700;color:var(--mut);width:22%}
+tbody tr{transition:background .2s}tbody tr:hover{background:color-mix(in srgb,var(--card) 60%,transparent)}
+.thi{display:flex;align-items:center;gap:10px}.thi svg{width:30px;height:30px;flex:none}
+.note{background:var(--card);border-radius:14px;padding:16px 20px;margin-top:18px;max-width:none}
+
+/* charts and gels */
+.chart{width:100%;display:block;direction:ltr}
+.gel{direction:ltr;width:100%;height:auto;display:block;border-radius:16px;cursor:pointer}
+.big{font-family:Rubik,sans-serif;font-size:clamp(36px,5vw,54px);font-weight:700;line-height:1.05;color:var(--magT);font-variant-numeric:tabular-nums}
+.ctv{font-family:Rubik,sans-serif;font-size:52px;font-weight:700;color:var(--magT);line-height:1;font-variant-numeric:tabular-nums}
+label.lab{display:block;font-weight:500;margin-top:10px}
+.meter{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:15px;color:var(--mut)}
+.meter div{flex:1;height:14px;background:var(--card2);border-radius:7px;overflow:hidden;direction:ltr}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2bb58a,#3bdc8a);border-radius:7px;transition:width 1.1s var(--ease) .8s}
+#dsv,#rts{width:100%;height:auto;display:block}
+.dhead{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.dhead .temp{color:var(--magT);font-size:42px}
+.dhead .stepn{margin:0}
+
+/* lists with icons */
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks svg{width:24px;height:24px;flex:none;margin-top:3px}
+
+/* quiz */
+.qdots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.qdots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;padding:0;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
+.qdots button.r{background:var(--ok);border-color:var(--ok);color:#fff}
+.qdots button.w{background:var(--bad);border-color:var(--bad);color:#fff}
+.qdots button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.qcard{max-width:760px}
+.qq{font-family:Rubik,sans-serif;font-size:clamp(21px,2.4vw,26px);font-weight:600;line-height:1.3;margin:4px 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{display:flex;align-items:center;gap:12px;text-align:start;min-height:54px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:500;transition:border-color .2s,background .2s}
+.opts button:not(:disabled):hover{border-color:var(--teal2);background:var(--card)}
+.opts button .L{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-family:Rubik,sans-serif;font-size:14px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opts button.right .L{background:var(--ok);color:#fff}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opts button.wrong .L{background:var(--bad);color:#fff}
+.opts button:disabled{cursor:default}
+.ex{margin-top:14px}
+
+/* bottom bar */
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);min-height:var(--barh)}
+.bar .btn{min-width:120px}
+#nxt{max-width:min(420px,62vw)}
+#nxt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.nt{display:none}.bar .btn{min-width:0}}
+
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mut)}.stack td:first-child{color:var(--magT);padding-inline-start:0}.stack td:first-child::before{display:none}}
+
+@keyframes grow{from{transform:scaleX(0)}}.grow{transform-box:fill-box;transform-origin:left;animation:grow 1.4s linear both}
+@keyframes fin{from{opacity:0}}.fin{animation:fin .5s both}
+@keyframes mv{from{transform:translate(var(--dx,0px),var(--dy,0px))}}.mv{animation:mv var(--t,1.6s) var(--d,0s) ease-in-out both}
+@keyframes fout{to{opacity:0}}.fout{animation:fout .6s var(--d,0s) both}
+@keyframes pulse{50%{opacity:.35}}.pulse{animation:pulse 1.4s 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.fout{opacity:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+<div class="brand">לומדת PCR</div>
+<nav class="prog" id="prog" aria-label="פרקים ומסכים"></nav>
+<div class="count" id="count"></div>
+</header>
+
+<main>
+<section class="scr hero" id="intro" data-title="מחזורי השכפול" data-ch="0">
+<div class="in">
+<h1 tabindex="-1">PCR, RT-PCR ו-Real-Time PCR</h1>
+<p class="lead">איתור, ביטוי וריבוי גנים. נתחיל בשאלה: איך PCR משכפל רק את הגן, ולא את כל הדנ״א? לחצו על „השלב הבא” ועקבו אחרי ארבעה מחזורי שכפול.</p>
+<div class="hgrid">
+<div class="simbox">
+<svg id="sim" viewBox="0 0 600 120" role="img" aria-label="הדמיה של מחזורי PCR: התחלים קובעים את גבולות הגן, ובכל מחזור מתרבות המולקולות באורך הגן"></svg>
+<div class="key"><span><i style="background:#e9f3f4"></i>גדיל מקורי</span><span><i style="background:#7ff0cc"></i>גדיל חדש, ארוך מהגן</span><span><i style="background:#ffd84a"></i>גדיל באורך הגן</span><span><i style="background:#ff3d7f"></i>תחל</span></div>
+</div>
+<div>
+<div class="temp" id="temp"></div>
+<div class="stepn" id="stepn"></div>
+<p id="stepx" aria-live="polite"></p>
+<div class="prof" aria-label="הטמפרטורות של מחזור אחד">
+<span data-s="1" style="height:95%">95°</span><span data-s="2" style="height:58%">50–65°</span><span data-s="3" style="height:72%">72°</span>
+</div>
+<div class="cnt"><b id="cyc"></b><p id="cop"></p></div>
+<div class="ctrl">
+<button class="btn pri" id="next">השלב הבא</button>
+<button class="btn" id="play">הפעלה אוטומטית</button>
+<button class="btn" id="rst">התחלה מחדש</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scr" id="parts" data-title="מה צריך במבחנה?" data-ch="0">
+<div class="in">
+<h2 tabindex="-1">מה צריך במבחנה?</h2>
+<p class="lead">PCR מייצר הרבה עותקים של <span class="term">מקטע דנ״א רצוי</span> במבחנה, בלי חיידקים. לכן קוראים לזה גם <span class="term">הגברה</span>. בתוך שעות ספורות מתקבלות כמיליארד מולקולות. לחצו על כל מרכיב כדי למצוא אותו במבחנה.</p>
+<div class="two">
+<div class="card tubebox"><svg class="tube" id="tube1" viewBox="0 0 320 470" role="img" aria-label="מבחנת PCR מאוירת ובה כל המרכיבים"></svg></div>
+<div>
+<div class="picks" id="picks"></div>
+<div class="desc res info" id="pdesc" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scr" id="try" data-title="נסו בעצמכם: מה חסר?" data-ch="0">
+<div class="in">
+<h2 tabindex="-1">נסו בעצמכם: מה קורה כשמשהו חסר?</h2>
+<p class="lead">הורידו סימון ממרכיב. הוא ייעלם מהמבחנה, ותראו מה יקרה לתוצאה בג׳ל.</p>
+<div class="two">
+<div>
+<div class="picks" id="tube"></div>
+<div style="margin-top:14px"><div class="res" id="tres" aria-live="polite"></div></div>
+</div>
+<div class="card" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center">
+<svg class="tube" id="tube2" viewBox="0 0 320 470" role="img" aria-label="המבחנה שלכם"></svg>
+<svg class="gel" id="mini" viewBox="0 0 170 320" role="img" aria-label="תוצאה בג׳ל"></svg>
+</div>
+</div>
+<h3 class="sub">כל מחזור: שלושה שלבים</h3>
+<ol class="steps">
+<li><span class="t">95°</span><b>הפרדת גדילים</b>מדנ״א דו-גדילי מתקבלות שתי מולקולות של דנ״א חד-גדילי.</li>
+<li><span class="t">50–65°</span><b>היצמדות תחלים</b>התחלים נצמדים לרצף המשלים להם. המרחק ביניהם קובע את גודל המקטע.</li>
+<li><span class="t">72°</span><b>סינתזת דנ״א (הארכה)</b>Taq מאריך את התחלים לפי הגדיל המשלים. כמות המקטע מוכפלת.</li>
+</ol>
+</div>
+</section>
+
+<section class="scr" id="cell" data-title="שכפול בתא ובמבחנה" data-ch="0">
+<div class="in">
+<h2 tabindex="-1">שכפול בתא לעומת שכפול במבחנה</h2>
+<p class="lead">PCR מחקה את שכפול הדנ״א בתא, עם כמה הבדלים חשובים. ההבדלים מודגשים.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>מאפיין</th>
+<th><span class="thi"><svg viewBox="0 0 30 30" aria-hidden="true"><ellipse cx="15" cy="15" rx="13" ry="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="15" r="4.5" fill="#ff3d7f"/></svg>שכפול דנ״א בתא</span></th>
+<th><span class="thi"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M9 4h12l-1 13q-1 8-5 11-4-3-5-11z" fill="#8fd6e8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="2" width="16" height="4" rx="2" fill="currentColor"/></svg>שכפול דנ״א במבחנה (PCR)</span></th></tr></thead>
+<tbody>
+<tr><td>חומר מוצא</td><td>דנ״א דו-גדילי</td><td>דנ״א דו-גדילי</td></tr>
+<tr><td>התחלת שכפול</td><td>תחלים טבעיים בתא</td><td><b>תחלים סינתטיים</b>, שמתכננים מראש</td></tr>
+<tr><td>מרכיבים נוספים</td><td>דנ״א פולימראז, נוקלאוטידים, יוני מגנזיום</td><td>דנ״א פולימראז מסוג <b>Taq</b>, נוקלאוטידים, יוני מגנזיום</td></tr>
+<tr><td>הפרדת גדילים</td><td>אנזימים (הליקאז) וחלבונים נוספים</td><td><b>חימום ל-95°</b></td></tr>
+<tr><td>מה משוכפל</td><td>כל הדנ״א בתא, פעם אחת</td><td>רק מקטע מוגדר וקטן יחסית, <b>הרבה פעמים</b></td></tr>
+<tr><td>תיקון טעויות</td><td>יעיל מאוד</td><td><b>יכולת מוגבלת</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="scr" id="growth" data-title="כל מחזור מכפיל" data-ch="0">
+<div class="in">
+<h2 tabindex="-1">כל מחזור מכפיל את הכמות</h2>
+<p class="lead">בתנאים אופטימליים, אם מתחילים מ-<b>a</b> עותקים ומבצעים <b>n</b> מחזורים, מתקבלים <span class="ltr"><b>a × 2<sup>n</sup></b></span> עותקים. למשל: 3 עותקים ו-10 מחזורים נותנים <span class="ltr">3 × 1,024 = 3,072</span>.</p>
+<div class="wide">
+<div class="plate">
+<svg class="chart" id="gch" height="260" role="img" aria-label="מספר העותקים אחרי כל מחזור"></svg>
+<p style="font-size:15px;color:var(--mut);margin:8px 4px 0">כל עמודה היא מחזור אחד. רוב הגידול קורה בסוף: כל מחזור מוסיף כמו כל המחזורים שלפניו ביחד.</p>
+</div>
+<div>
+<label class="lab" for="n0">מספר עותקים בהתחלה (a): <b id="n0v"></b></label>
+<input type="range" id="n0" min="1" max="10" step="1" value="1">
+<label class="lab" for="nc">מספר מחזורים (n): <b id="ncv"></b></label>
+<input type="range" id="nc" min="1" max="40" step="1" value="30">
+<div class="card" style="margin-top:14px">
+<div id="gcalc" style="direction:ltr;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums"></div>
+<div class="big" id="gnum" style="direction:ltr;text-align:right"></div>
+<p id="gwords" style="color:var(--mut);margin:4px 0 0"></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scr" id="gel" data-title="קריאת ג׳ל" data-ch="0">
+<div class="in">
+<h2 tabindex="-1">קריאת התוצאה בג׳ל אלקטרופורזה</h2>
+<p class="lead">ב-PCR רגיל בודקים את התוצאה <b>בסוף התהליך</b>: מריצים את התוצרים בג׳ל, צובעים באתידיום ברומיד ומאירים בקרינת UV. מקטעים קטנים נודדים רחוק יותר. הגודל הצפוי כאן: 500 בסיסים. לחצו על כל באר.</p>
+<div class="two">
+<svg class="gel" id="gel1" viewBox="0 0 420 400" role="img" aria-label="ג׳ל עם סמן גודל, בקרות ושלוש דגימות"></svg>
+<div>
+<div class="chips" id="lanes1"></div>
+<div class="res" id="gres1" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scr" id="uses" data-title="יתרונות ושימושים" data-ch="0">
+<div class="in">
+<h2 tabindex="-1">למה PCR כל כך שימושי?</h2>
+<div class="two">
+<div class="card"><h3>יתרונות לעומת ריבוי בשיבוט</h3>
+<ul class="ticks">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>מהיר ופשוט</b>, ומגביר רק את הרצף המבוקש.</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>רגיש</b>: אפשר להתחיל ממקטע אחד בלי סכנה לאבד אותו. בשיבוט המקטע הולך לאיבוד אם לא נכנס לנשא, או אם הנשא לא נכנס לחיידק.</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>עוצמתי</b>: גם מתוך תערובת של מקטעים מגבירים רק את הרצוי, לפי התחלים.</span></li>
+</ul></div>
+<div class="card"><h3>מגבלות</h3>
+<ul class="ticks">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--bad)"/><path d="M7 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span>צריך <b>להכיר את הרצפים בקצוות</b> המקטע כדי לתכנן תחלים.</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--bad)"/><path d="M7 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span>אפשר להגביר רק מקטעים של <b>אלפי בסיסים בודדים</b>.</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--bad)"/><path d="M7 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>הצטברות טעויות</b>: אין אנזימי הגהה.</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--bad)"/><path d="M7 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>תוצרי הגברה לא רצויים</b>: אם התחלים משלימים, אפילו חלקית, לאזור אחר בדנ״א, גם הוא יוגבר.</span></li>
+</ul></div>
+</div>
+<h3 class="sub">איפה משתמשים ב-PCR?</h3>
+<div class="chips" id="usel"></div>
+<div class="card" id="usev" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="scr" id="father" data-title="תרגיל: מי האב?" data-ch="0">
+<div class="in">
+<h2 tabindex="-1">תרגיל: מי האב?</h2>
+<p class="lead">הוגבר אזור STR אחד. לכל אדם שני פסים, אחד מכל כרומוזום הומולוגי. הילד קיבל פס אחד מהאם ופס אחד מהאב. בחרו את הגבר שמתאים.</p>
+<div class="two">
+<svg class="gel" id="gel2" viewBox="0 0 420 400" role="img" aria-label="ג׳ל בדיקת אבהות: אם, ילד ושני גברים"></svg>
+<div>
+<div class="chips" id="lanes2"></div>
+<div class="res" id="gres2" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scr" id="rt" data-title="RT-PCR: האם הגן מתבטא?" data-ch="1">
+<div class="in">
+<h2 tabindex="-1">RT-PCR: האם הגן מתבטא?</h2>
+<p class="lead">בכל תאי הגוף (חוץ מתאי מין) הדנ״א זהה, אבל בכל סוג תא מתבטאים גנים אחרים. הצעד הראשון בביטוי גן הוא שעתוק ל-<b>mRNA</b>. Taq בונה דנ״א רק לפי תבנית של דנ״א, ולכן האנזים <span class="term">RT</span>, <b>המשעתק במהופך</b>, בונה קודם מה-mRNA מולקולת <span class="term">cDNA</span>.</p>
+<div class="wide">
+<div class="plate"><svg id="rts" viewBox="0 0 560 260" role="img" aria-label="ארבעת שלבי RT-PCR"></svg></div>
+<div>
+<div class="chips" id="rtt"></div>
+<h3 id="rth"></h3>
+<p id="rtp" aria-live="polite"></p>
+<div class="ctrl"><button class="btn pri" id="rtn">השלב הבא בתהליך</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scr" id="qpcr" data-title="Real-Time PCR וערך CT" data-ch="2">
+<div class="in">
+<h2 tabindex="-1">Real-Time PCR: מדידה בזמן אמת</h2>
+<p class="lead">מודדים <b>כמה</b> mRNA יש בדגימה, יחסית לדגימה אחרת. מפיקים mRNA, הופכים אותו ל-cDNA בעזרת RT, ומבצעים PCR עם <span class="term">גלאי פלואורסצנטי</span>. המכשיר מודד את האור <b>אחרי כל מחזור</b>, ואין צורך בג׳ל.</p>
+<div class="wide">
+<div class="plate"><svg class="chart" id="amp" height="300" role="img" aria-label="עוצמת פלואורסצנציה כתלות במספר מחזורי השכפול"></svg></div>
+<div>
+<p><span class="term">ערך הסף</span> (הקו המקווקו) הוא עוצמת פלואורסצנציה שנקבעת מראש.<br><span class="term">ערך CT</span> הוא <b>מספר המחזורים</b> שלוקח לדגימה להגיע לערך הסף.</p>
+<div style="color:var(--mut)">CT של הדגימה</div>
+<div class="ctv" id="ctv"></div>
+<label class="lab" for="qs">כמות ה-mRNA בדגימה: <b id="qsv"></b></label>
+<input type="range" id="qs" min="1" max="8" step="0.5" value="4">
+<p id="ctx" class="res info" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scr" id="covid" data-title="תרגיל: בדיקת קורונה" data-ch="2">
+<div class="in">
+<h2 tabindex="-1">תרגיל: בדיקת קורונה</h2>
+<p class="lead">גנום נגיף הקורונה בנוי מ-RNA. בבדיקה מבצעים 40 מחזורים, וערך ה-CT שמבדיל בין חיובי לשלילי הוא <b>37</b>. לחצו על כל נבדק: מי חיובי, ולמי העומס הנגיפי הגבוה ביותר?</p>
+<div class="wide">
+<div class="plate"><svg class="chart" id="cov" height="300" role="img" aria-label="עקומות פלואורסצנציה של חמישה נבדקים"></svg></div>
+<div>
+<div class="chips" id="pts"></div>
+<div class="res" id="ptx" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scr" id="detect" data-title="הדמיה: גלאים" data-ch="2">
+<div class="in">
+<h2 tabindex="-1">הדמיה: איך הגלאי פולט אור?</h2>
+<p class="lead">בחרו סוג גלאי ועברו בין השלבים. שימו לב מתי מופיע אור, ומה קורה לתוצר הלא רצוי.</p>
+<div class="chips" id="dtype"></div>
+<div class="wide">
+<div class="plate">
+<div class="dhead"><span class="temp" id="dtemp"></span><span class="stepn" id="dname"></span></div>
+<svg id="dsv" viewBox="0 0 600 270" role="img" aria-label="הדמיה של פעולת הגלאי הפלואורסצנטי"></svg>
+<div class="meter"><span>האור שהמכשיר מודד</span><div><i id="dmet"></i></div></div>
+</div>
+<div>
+<div class="chips" id="dsteps"></div>
+<p id="dtxt" class="res info" aria-live="polite"></p>
+<div class="ctrl"><button class="btn pri" id="dnext"></button><button class="btn" id="dagain">הצג שוב</button></div>
+</div>
+</div>
+<div class="scroll sub">
+<table class="stack">
+<thead><tr><th>מאפיין</th><th>SYBR Green</th><th>TaqMan</th></tr></thead>
+<tbody>
+<tr><td>נקשר ל…</td><td>כל דנ״א דו-גדילי</td><td>רק לרצף של הגן המבוקש</td></tr>
+<tr><td>מתי יש אור</td><td>כשהוא קשור לדנ״א דו-גדילי</td><td>כש-Taq מפרק את ה-TaqMan ו-R מתרחקת מ-Q</td></tr>
+<tr><td>תוצר לא רצוי</td><td>זוהר גם הוא, לכן צריך תחלים ספציפיים מאוד</td><td>לא זוהר</td></tr>
+<tr><td>ספציפיות</td><td>נמוכה</td><td>גבוהה מאוד</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="scr" id="compare" data-title="שלוש השיטות" data-ch="3">
+<div class="in">
+<h2 tabindex="-1">שלוש השיטות זו לצד זו</h2>
+<p class="lead">סיכום ההבדלים לפני המבחן.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>מאפיין</th><th>PCR</th><th>RT-PCR</th><th>Real-Time PCR</th></tr></thead>
+<tbody>
+<tr><td>חומר מוצא</td><td>DNA</td><td>RNA (הופך ל-cDNA)</td><td>RNA (הופך ל-cDNA)</td></tr>
+<tr><td>סימון התוצר</td><td>אתידיום ברומיד</td><td>אתידיום ברומיד</td><td>גלאי פלואורסצנטי</td></tr>
+<tr><td>זיהוי התוצר</td><td>קרינת UV</td><td>קרינת UV</td><td>המכשיר מודד פלואורסצנציה</td></tr>
+<tr><td>מתי בודקים</td><td>בסוף התהליך</td><td>בסוף התהליך</td><td>אחרי כל מחזור</td></tr>
+<tr><td>מה לומדים</td><td>האם המקטע נמצא, ומה גודלו</td><td>האם הגן מתבטא, ובערך כמה (עובי הפס)</td><td>כמות יחסית של mRNA (לפי CT)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>שימו לב:</b> ה-RT ב-RT-PCR הוא האנזים המשעתק במהופך (Reverse Transcriptase), ולא קיצור של Real-Time.</p>
+<div class="two sub">
+<div class="card"><h3>השוואת ביטוי בין דגימות</h3><p style="margin:0">כדי להשוות, מכניסים לכל מבחנה <b>אותה כמות כוללת של cDNA</b> בתחילת התהליך. עקום כיול, שנבנה מכמויות ידועות של דנ״א, עוזר לקבוע ערך סף מתאים.</p></div>
+<div class="card"><h3>החיסרון של Real-Time PCR</h3><p style="margin:0">הוא <b>יקר</b>: גם המכשיר וגם החומרים.</p></div>
+</div>
+</div>
+</section>
+
+<section class="scr" id="quiz" data-title="מבחן" data-ch="3">
+<div class="in">
+<h2 tabindex="-1">בדקו את עצמכם</h2>
+<div class="qdots" id="qdots" aria-label="התקדמות במבחן"></div>
+<div class="qcard" id="qz" aria-live="polite"></div>
+</div>
+</section>
+</main>
+
+<div class="bar">
+<button class="btn" id="prv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>הקודם</button>
+<button class="btn pri" id="nxt"><span>הבא<span class="nt" id="nxtt"></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('he-IL');
+
+/* ===== intro: several cycles, primers define the gene ends ===== */
+const sim=$('sim'),GA=35,GB=65,O='#e9f3f4',LN='#7ff0cc',EX='#ffd84a',PM='#ff3d7f';
+let D,T,cyc,st,timer=null;
+const exact=g=>g[0]===GA&&g[1]===GB;
+const colr=g=>g[2]==='o'?O:exact(g)?EX:LN;
+function draw(){
+ let rows;
+ if(st===0)rows=D.map(d=>({t:d.t,b:d.b}));
+ else rows=T.map(r=>({t:r.side==='t'?r.seg:(st===3?r.nw:null),b:r.side==='b'?r.seg:(st===3?r.nw:null),pr:st===2?(r.side==='t'?'b':'t'):null,gw:st===3?(r.side==='t'?'b':'t'):null}));
+ const n=rows.length,cols=n>8?2:1,per=Math.ceil(n/cols),cw=600/cols,RH=30,top=58,H=top+per*RH+6;
+ let h='';
+ for(let c=0;c<cols;c++){
+  const x0=c*cw,X=u=>x0+14+u/100*(cw-28),xa=X(GA),xb=X(GB);
+  h+=`<rect x="${xa}" y="${top-10}" width="${xb-xa}" height="${per*RH+8}" rx="6" fill="#ffd84a" opacity=".1"/>`;
+  h+=`<line x1="${xa}" x2="${xa}" y1="${top-16}" y2="${top+per*RH}" stroke="#ff8fb2" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="${xb}" x2="${xb}" y1="${top-16}" y2="${top+per*RH}" stroke="#ff8fb2" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  h+=`<text x="${(xa+xb)/2}" y="${top-20}" font-size="15" text-anchor="middle" fill="#ffd84a" font-weight="700">הגן</text>`;
+  if(cols===1)h+=`<text x="${xa}" y="18" font-size="13" text-anchor="middle" fill="#ff8fb2">גבול: תחל</text><text x="${xb}" y="18" font-size="13" text-anchor="middle" fill="#ff8fb2">גבול: תחל</text>`;
+ }
+ rows.forEach((r,i)=>{
+  const c=Math.floor(i/per),x0=c*cw,X=u=>x0+14+u/100*(cw-28),y=top+(i%per)*RH;
+  if(r.t&&r.b&&exact(r.t)&&exact(r.b)&&!r.gw)h+=`<rect x="${X(GA)-5}" y="${y-4}" width="${X(GB)-X(GA)+10}" height="24" rx="6" fill="none" stroke="${EX}" stroke-width="2"/>`;
+  const line=(g,yy,side)=>{
+   if(!g)return '';
+   const cls=r.gw===side?(side==='t'?' class="gr"':' class="gl"'):'';
+   let s=`<g${cls}><rect x="${X(g[0])}" y="${yy}" width="${X(g[1])-X(g[0])}" height="6" rx="3" fill="${colr(g)}"/>`;
+   if(g[2]==='n')s+=side==='t'?`<rect x="${X(GA)}" y="${yy}" width="${X(GA+5)-X(GA)}" height="6" rx="3" fill="${PM}"/>`:`<rect x="${X(GB-5)}" y="${yy}" width="${X(GB)-X(GB-5)}" height="6" rx="3" fill="${PM}"/>`;
+   return s+'</g>';
+  };
+  h+=line(r.t,y,'t')+line(r.b,y+10,'b');
+  if(r.pr==='t')h+=`<rect class="fd" x="${X(GA)}" y="${y}" width="${X(GA+5)-X(GA)}" height="6" rx="3" fill="${PM}"/>`;
+  if(r.pr==='b')h+=`<rect class="fd" x="${X(GB-5)}" y="${y+10}" width="${X(GB)-X(GB-5)}" height="6" rx="3" fill="${PM}"/>`;
+ });
+ sim.setAttribute('viewBox',`0 0 600 ${H}`);sim.innerHTML=h;
+ const M=[
+  ['','נקודת ההתחלה','מולקולת דנ״א דו-גדילית אחת. האזור הצהוב הוא הגן, המקטע הרצוי: רק חלק קטן מכל המולקולה. הקווים המקווקווים מסמנים את המקומות שאליהם נצמדים התחלים.'],
+  ['95°','הפרדת גדילים',`מחזור ${cyc}: כל מולקולה דו-גדילית נפרדת לשני גדילים בודדים. כל גדיל ישמש תבנית, ולכן יש עכשיו ${T?T.length:0} תבניות.`],
+  ['50–65°','היצמדות תחלים','התחלים נצמדים לרצף המשלים להם, בדיוק בגבולות הגן: תחל אחד בתחילת הגן על גדיל אחד, ותחל שני בסוף הגן על הגדיל השני.'],
+  ['72°','סינתזת דנ״א',['','Taq מאריך כל תחל. הגדיל החדש מתחיל בדיוק בגבול הגן (בתחל), אבל ממשיך עד סוף התבנית, ולכן הוא ארוך מהגן.','לראשונה נוצרים גדילים צהובים: כשגדיל חדש וארוך משמש תבנית, הפולימראז נעצר בסוף התבנית, בדיוק בתחל השני. לגדיל כזה שני הקצוות נקבעו על ידי התחלים.','לראשונה נוצרות מולקולות דו-גדיליות באורך הגן בדיוק (במסגרת הצהובה): 2 מתוך 8. שני הקצוות של שני הגדילים הם תחלים.','כבר 8 מתוך 16 מולקולות באורך הגן. המולקולות הארוכות גדלות רק במעט בכל מחזור, ואילו מולקולות הגן מוכפלות.'][cyc]]
+ ][st];
+ $('temp').textContent=M[0]||'\u00a0';$('stepn').textContent=M[1];$('stepx').textContent=M[2];
+ document.querySelectorAll('.prof span').forEach(b=>b.classList.toggle('on',+b.dataset.s===st));
+ const done=st===3?cyc:cyc-(st===0?0:1),cnt=2**done,ex=done?Math.max(0,cnt-2*done):0;
+ $('cyc').textContent=st===0?'לפני המחזור הראשון':`מחזור ${cyc} מתוך 4`;
+ $('cop').textContent=(done?`אחרי ${done} מחזורים: ${fmt(cnt)} מולקולות דו-גדיליות, מהן ${fmt(ex)} באורך הגן.`:'מולקולה דו-גדילית אחת, ועדיין אין מולקולות באורך הגן.')+(st===3&&cyc===4?' כך זה ממשיך: אחרי 10 מחזורים כ-98% מהמולקולות באורך הגן, ואחרי 30 כמעט 100%.':'');
+ const end=st===3&&cyc===4;
+ $('next').disabled=end;$('next').textContent=end?'סוף ההדמיה':st===3?'למחזור הבא':'השלב הבא';
+ if(end&&timer)stop();
+}
+function next(){
+ if(st===3&&cyc===4)return;
+ if(st===0||st===3){
+  if(st===3)D=T.map(r=>r.side==='t'?{t:r.seg,b:r.nw}:{t:r.nw,b:r.seg});
+  cyc++;st=1;
+  T=D.flatMap(d=>[{side:'t',seg:d.t,nw:[d.t[0],GB,'n']},{side:'b',seg:d.b,nw:[GA,d.b[1],'n']}]);
+ }else st++;
+ draw();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='הפעלה אוטומטית'}
+function reset(){D=[{t:[0,100,'o'],b:[0,100,'o']}];T=null;cyc=0;st=0;draw()}
+$('next').onclick=next;
+$('play').onclick=()=>{if(timer)stop();else{if(st===3&&cyc===4)reset();next();timer=setInterval(next,2300);$('play').textContent='עצירה'}};
+$('rst').onclick=()=>{if(timer)stop();reset()};
+reset();
+
+/* ===== illustrated test tube ===== */
+const NUC=['#e24a4a','#2f7de1','#2fa66b','#e9a21b'];
+function tubeSVG(id){
+ const nuc=[[140,212],[182,205],[165,246],[196,252],[180,276],[150,280],[156,320],[170,372],[118,236],[204,228]];
+ let h=`<defs><clipPath id="${id}c"><path d="M101 62 L219 62 L213 250 Q209 292 186 362 L175 412 Q160 440 145 412 L134 362 Q111 292 107 250 Z"/></clipPath>
+ <linearGradient id="${id}l" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9fe0ef"/><stop offset="1" stop-color="#5fc2da"/></linearGradient>
+ <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs>`;
+ h+=`<g class="cmp" data-k="mac"><rect x="26" y="352" width="268" height="104" rx="16" fill="#22333a"/><rect x="26" y="352" width="268" height="16" rx="8" fill="#2d434b"/><ellipse cx="160" cy="362" rx="54" ry="10" fill="#0d1a1f"/><rect x="206" y="392" width="72" height="40" rx="8" fill="#0a151a"/><text x="242" y="420" font-size="20" text-anchor="middle" fill="#7ff0cc" font-family="Rubik,sans-serif" font-weight="700">95°</text><circle cx="58" cy="412" r="9" fill="#ff3d7f"/><circle cx="86" cy="412" r="9" fill="#3a5560"/></g>`;
+ h+=`<path d="M101 62 L219 62 L213 250 Q209 292 186 362 L175 412 Q160 440 145 412 L134 362 Q111 292 107 250 Z" fill="#ffffff" fill-opacity=".5"/>`;
+ h+=`<g clip-path="url(#${id}c)"><g class="cmp" data-k="buf"><rect x="90" y="150" width="140" height="300" fill="url(#${id}l)" opacity=".75"/><ellipse cx="160" cy="150" rx="60" ry="5" fill="#c9f0f8"/>`+[[132,300],[160,348],[200,300]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="#6f848b"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">+</text>`).join('')+`</g>`;
+ let hel='';for(let i=0;i<=12;i++){const x=110+i*8;hel+=`<line x1="${x}" x2="${x}" y1="${178+7*Math.sin(i*.75)}" y2="${178-7*Math.sin(i*.75)}" stroke="#7d98a1" stroke-width="2"/>`}
+ const sine=(s)=>{let d='';for(let i=0;i<=48;i++){const x=108+i*2.1;d+=(i?'L':'M')+x.toFixed(1)+' '+(178+s*8*Math.sin((x-110)/8*.75)).toFixed(1)}return d};
+ h+=`<g class="cmp" data-k="tpl">${hel}<path d="${sine(1)}" fill="none" stroke="#1f3f49" stroke-width="4" stroke-linecap="round"/><path d="${sine(-1)}" fill="none" stroke="#335c68" stroke-width="4" stroke-linecap="round"/></g>`;
+ h+=`<g class="cmp" data-k="pri">`+[[124,218,-20],[160,226,12],[200,212,-8],[140,262,25]].map(([x,y,a])=>`<rect x="${x-11}" y="${y-3.5}" width="22" height="7" rx="3.5" fill="#ff3d7f" transform="rotate(${a} ${x} ${y})"/>`).join('')+`</g>`;
+ h+=`<g class="cmp" data-k="nuc">`+nuc.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="${NUC[i%4]}"/>`).join('')+`</g>`;
+ h+=`<g class="cmp" data-k="taq">`+[[176,300],[150,390]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="12" fill="#f5c542" stroke="#c99a12" stroke-width="1.5"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#0b3d4a" font-weight="700">Taq</text>`).join('')+`</g></g>`;
+ h+=`<path d="M101 62 L219 62 L213 250 Q209 292 186 362 L175 412 Q160 440 145 412 L134 362 Q111 292 107 250 Z" fill="url(#${id}g)" stroke="#8fb0b8" stroke-width="3" stroke-linejoin="round"/>`;
+ h+=`<rect x="90" y="40" width="140" height="26" rx="9" fill="#d5e4e8" stroke="#8fb0b8" stroke-width="2.5"/><path d="M90 50 Q58 46 62 26 Q66 12 96 16" fill="none" stroke="#8fb0b8" stroke-width="5" stroke-linecap="round"/><rect x="100" y="18" width="120" height="16" rx="7" fill="#e6f0f2" stroke="#8fb0b8" stroke-width="2"/>`;
+ return h;
+}
+const parts=[
+ ['tpl','דנ״א מטרה','דנ״א ממקור מסוים (אדם, חיידק, נגיף) שכולל את המקטע הרצוי שאותו רוצים לשכפל.','אין תוצר: אין ממה להעתיק. כך בנויה בקרה שלילית: מבחנה בלי דנ״א.'],
+ ['pri','זוג תחלים','רצפים קצרים, כ-20 נוקלאוטידים, שנצמדים כל אחד לגדיל אחר של הדנ״א. התחלים קובעים איזה מקטע ישוכפל, וצריך אותם בכמות גדולה.','אין תוצר: הפולימראז לא יכול להתחיל לבנות גדיל חדש בלי תחל.'],
+ ['nuc','נוקלאוטידים','אבני הבניין של הדנ״א החדש שייווצר בשכפול.','אין תוצר: אין אבני בניין לגדיל החדש.'],
+ ['taq','Taq (פולימראז עמיד לחום)','מאריך את התחלים על ידי הוספת נוקלאוטידים. הופק מחיידקים שחיים במעיינות חמים: פועל הכי טוב ב-72°, ולא נהרס ב-95°.','אין תוצר: אין מי שיאריך את התחלים. ופולימראז רגיל היה נהרס כבר ב-95° של המחזור הראשון.'],
+ ['buf','בופר עם יוני מגנזיום','בולם שינויים ב-pH ומכיל יוני מגנזיום (העיגולים עם +), שהדנ״א פולימראז זקוק להם כדי לפעול.','אין תוצר: בלי יוני מגנזיום ו-pH מתאים הפולימראז לא פועל.'],
+ ['mac','מכשיר PCR','מכשיר עם גופי חימום וקירור שאפשר לתכנת. הוא עובר באופן אוטומטי ומתוזמן בין הטמפרטורות.','אין תוצר: בלי חימום ל-95° הגדילים לא נפרדים, והתחלים לא יכולים להיצמד.']
+];
+const icon=k=>({tpl:'<path d="M3 6 Q10 18 17 6 T31 6" fill="none" stroke="#1f3f49" stroke-width="3"/><path d="M3 16 Q10 4 17 16 T31 16" fill="none" stroke="#5a8592" stroke-width="3"/>',pri:'<rect x="4" y="8" width="26" height="7" rx="3.5" fill="#ff3d7f"/>',nuc:'<circle cx="7" cy="11" r="4.5" fill="#e24a4a"/><circle cx="16" cy="11" r="4.5" fill="#2f7de1"/><circle cx="25" cy="11" r="4.5" fill="#2fa66b"/>',taq:'<ellipse cx="17" cy="11" rx="15" ry="9" fill="#f5c542"/>',buf:'<rect x="2" y="3" width="30" height="16" rx="4" fill="#8fd6e8"/><circle cx="17" cy="11" r="5" fill="#6f848b"/>',mac:'<rect x="2" y="5" width="30" height="13" rx="3" fill="#22333a"/><rect x="18" y="8" width="11" height="7" rx="1.5" fill="#7ff0cc"/>'})[k];
+$('tube1').innerHTML=tubeSVG('a');$('tube2').innerHTML=tubeSVG('b');
+let pk='pri';
+function pickDraw(){
+ $('picks').innerHTML=parts.map(p=>`<button data-k="${p[0]}" class="${p[0]===pk?'on':''}" aria-pressed="${p[0]===pk}"><svg viewBox="0 0 34 22" aria-hidden="true">${icon(p[0])}</svg>${p[1]}</button>`).join('');
+ $('tube1').querySelectorAll('.cmp').forEach(g=>{const on=g.dataset.k===pk;g.classList.toggle('dim',!on&&!(pk==='buf'&&false))});
+ const p=parts.find(x=>x[0]===pk);$('pdesc').innerHTML=`<div><h3>${p[1]}</h3><p style="margin:0">${p[2]}</p></div>`;
+}
+$('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pk=b.dataset.k;pickDraw()}});
+pickDraw();
+
+$('tube').innerHTML=parts.map(p=>`<label><input type="checkbox" id="t-${p[0]}" ${p[0]==='taq'?'':'checked'}><svg viewBox="0 0 34 22" aria-hidden="true">${icon(p[0])}</svg>${p[1]}</label>`).join('');
+function tube(){
+ const miss=parts.filter(p=>!$('t-'+p[0]).checked),r=$('tres');
+ $('tube2').querySelectorAll('.cmp').forEach(g=>g.classList.toggle('gone',!$('t-'+g.dataset.k).checked));
+ r.classList.toggle('bad',miss.length>0);r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop');
+ r.innerHTML=miss.length?`<span><b>${miss[0][1]}${miss.length>1?` ועוד ${miss.length-1}`:''}:</b> ${miss[0][3]}</span>`:'<span><b>הכול במבחנה.</b> המקטע הרצוי מוכפל בכל מחזור, ובג׳ל מופיע פס בגודל הצפוי.</span>';
+ const ok=!miss.length,L=[100,200,300,500,700,1000];
+ let g=`<rect width="170" height="320" rx="14" fill="#170d26"/>`;
+ [[22,'סמן'],[96,'המבחנה']].forEach(([x,t])=>g+=`<rect x="${x+4}" y="14" width="44" height="9" rx="2" fill="#07040d"/><text x="${x+26}" y="306" font-size="13" text-anchor="middle" fill="#c9b6e4">${t}</text>`);
+ L.forEach(bp=>{const y=272-(Math.log10(bp)-2)/(Math.log10(1500)-2)*230;g+=`<rect x="26" y="${y}" width="44" height="5" rx="2" fill="#ffb08a" opacity=".85"/>`});
+ if(ok){const y=272-(Math.log10(500)-2)/(Math.log10(1500)-2)*230;g+=`<g class="fin"><rect x="96" y="${y-5}" width="52" height="15" rx="5" fill="#ff9a6e" opacity=".3"/><rect x="100" y="${y}" width="44" height="6" rx="2" fill="#ffc2a3"/></g>`}
+ else g+=`<text x="122" y="150" font-size="13" text-anchor="middle" fill="#c9b6e4">אין פס</text>`;
+ $('mini').innerHTML=g;
+}
+$('tube').addEventListener('change',tube);tube();
+
+/* ===== growth ===== */
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹',supN=n=>[...String(n)].map(c=>sup[c]).join('');
+function words(n){
+ for(const [v,w] of [[1e12,'טריליון'],[1e9,'מיליארד'],[1e6,'מיליון'],[1e3,'אלף']])if(n>=v)return `כ-${(n/v).toLocaleString('he-IL',{maximumFractionDigits:1})} ${w} עותקים`;
+ return `${fmt(n)} עותקים`;
+}
+function growth(){
+ const a=+$('n0').value,n=+$('nc').value,N=a*2**n;
+ $('n0v').textContent=a;$('ncv').textContent=n;
+ $('gcalc').textContent=`${a} × 2${supN(n)} =`;
+ $('gnum').textContent=fmt(N);$('gwords').textContent=words(N);
+ const svg=$('gch'),W=svg.clientWidth||600,H=260,L=12,R=12,Tp=30,B=34,bw=(W-L-R)/(n+1);
+ let h='';
+ for(let i=0;i<=n;i++){const v=a*2**i,bh=Math.max(1.5,v/N*(H-Tp-B)),x=L+i*bw,last=i===n;
+  h+=`<rect x="${(x+bw*.12).toFixed(1)}" y="${(H-B-bh).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${bh.toFixed(1)}" rx="${Math.min(3,bw/4)}" fill="${last?'#ff3d7f':'var(--teal2)'}" opacity="${last?1:.85}"><title>מחזור ${i}: ${fmt(v)} עותקים</title></rect>`;
+  if(i%5===0||last)h+=`<text x="${x+bw/2}" y="${H-B+18}" font-size="12" text-anchor="middle" fill="var(--mut)">${i}</text>`}
+ h+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/>`;
+ h+=`<text x="${W-R}" y="${Tp-12}" font-size="13" text-anchor="end" fill="var(--magT)" font-weight="700">${words(N)}</text>`;
+ h+=`<text x="${(L+W-R)/2}" y="${H-4}" font-size="12" text-anchor="middle" fill="var(--mut)">מחזור</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+}
+$('n0').oninput=growth;$('nc').oninput=growth;
+
+/* ===== gels under UV ===== */
+const ladder=[100,200,300,500,700,1000,1500];
+function yOf(bp){const a=Math.log10(70),b=Math.log10(2000);return 340-(Math.log10(bp)-a)/(b-a)*290}
+function makeGel(id,lanes,start,labels){
+ let sel=start;const svg=$('gel'+id),btns=$('lanes'+id),out=$('gres'+id);
+ const n=lanes.length,lw=Math.min(50,(420-64)/n-10),gap=(420-48-n*lw)/(n-1),lx=i=>420-36-lw-i*(lw+gap);
+ function draw(){
+  let h=`<defs><linearGradient id="uv${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22123a"/><stop offset="1" stop-color="#150b24"/></linearGradient></defs><rect width="420" height="400" rx="16" fill="url(#uv${id})"/>`;
+  lanes.forEach((L,i)=>{
+   const x=lx(i);
+   if(i===sel)h+=`<rect x="${x-3}" y="8" width="${lw+6}" height="384" rx="8" fill="#ffffff" opacity=".06" stroke="#ff7aa6" stroke-width="2"/>`;
+   h+=`<rect x="${x+4}" y="22" width="${lw-8}" height="10" rx="2" fill="#07040d"/>`;
+   L.b.forEach(([bp,o])=>{const y=yOf(bp);h+=`<rect x="${x}" y="${y-6}" width="${lw}" height="16" rx="6" fill="#ff9a6e" opacity="${o*.22}"/><rect x="${x+4}" y="${y-1}" width="${lw-8}" height="6" rx="2" fill="#ffc2a3" opacity="${o}"/>`});
+   h+=`<text x="${x+lw/2}" y="384" font-size="13" text-anchor="middle" fill="${i===sel?'#fff':'#c9b6e4'}" font-weight="${i===sel?700:400}">${L.s}</text>`;
+  });
+  if(labels)ladder.forEach(bp=>{h+=`<text x="${420-30}" y="${yOf(bp)+5}" font-size="12" fill="#c9b6e4">${bp}</text>`});
+  svg.innerHTML=h;
+  btns.innerHTML=lanes.map((L,i)=>`<button data-i="${i}" class="${i===sel?'on':''}" aria-pressed="${i===sel}">${L.n}</button>`).join('');
+  out.innerHTML=`<span>${lanes[sel].t}</span>`;out.className='res'+(lanes[sel].bad?' bad':lanes[sel].info?' info':'');
+ }
+ btns.addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;draw()}});
+ svg.addEventListener('click',e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*420;sel=Math.max(0,Math.min(n-1,Math.round((420-36-lw/2-x)/(lw+gap))));draw()});
+ draw();
+}
+makeGel(1,[
+ {n:'סמן גודל',s:'סמן',b:ladder.map(x=>[x,.85]),t:'סמן גודל: מקטעים שגודלם ידוע. לפיהם מעריכים את גודל התוצרים בשאר הבארות.',info:1},
+ {n:'בקרה חיובית',s:'+',b:[[500,1]],t:'בקרה חיובית: דנ״א שבטוח מכיל את המקטע. פס ב-500 מראה שהתגובה עבדה.'},
+ {n:'בקרה שלילית',s:'−',b:[],t:'בקרה שלילית: כל המרכיבים בלי דנ״א מטרה. אין פס, ולכן אין זיהום. אם היה כאן פס, היה צריך לפסול את הבדיקה.'},
+ {n:'דגימה 1',s:'1',b:[[500,.95]],t:'חיובית: פס אחד בגודל הצפוי (500). המקטע נמצא בדגימה.'},
+ {n:'דגימה 2',s:'2',b:[],t:'שלילית: אין פס. המקטע לא נמצא בדגימה (הבקרה החיובית עבדה, אז התגובה תקינה).',info:1},
+ {n:'דגימה 3',s:'3',b:[[300,.5],[500,.8],[900,.45]],t:'כמה פסים: יש תוצר בגודל הצפוי, אבל גם תוצרי הגברה לא רצויים. התחלים נצמדו חלקית גם לאזורים אחרים בדנ״א.',bad:1}
+],3,true);
+makeGel(2,[
+ {n:'אם',s:'אם',b:[[300,.9],[550,.9]],t:'לאם יש שני פסים: 300 ו-550. בחרו גבר כדי לבדוק אם הוא האב.',info:1},
+ {n:'ילד',s:'ילד',b:[[300,.9],[800,.9]],t:'הילד קיבל את הפס של 300 מהאם. את הפס של 800 הוא קיבל מהאב.',info:1},
+ {n:'גבר א׳',s:'א׳',b:[[200,.9],[450,.9]],t:'לגבר א׳ אין פס ב-800, ולכן הוא לא יכול להיות האב.',bad:1},
+ {n:'גבר ב׳',s:'ב׳',b:[[800,.9],[1200,.9]],t:'נכון! לגבר ב׳ יש פס ב-800, בדיוק הפס שהילד לא קיבל מהאם. בבדיקה אמיתית בודקים כמה אזורי STR כדי להיות בטוחים.'}
+],1,false);
+
+/* ===== uses ===== */
+const U=[
+ ['זירת פשע','בזירה יש מעט דנ״א, וגם מהחשוד לא לוקחים הרבה. מגבירים את הדנ״א ב-PCR ומשווים בין הדגימות.'],
+ ['בדיקת אבהות','בין בני אדם יש רצפים קצרים שחוזרים על עצמם, STR, בדרך כלל באזורים שלא מקודדים לחלבון. מספר החזרות שונה מאדם לאדם (פולימורפיזם), ושונה גם בין שני הכרומוזומים ההומולוגים של אותו אדם. הילד מקבל עותק אחד מהאם ואחד מהאב.'],
+ ['אבחון עוברים','במשפחות עם מחלה תורשתית לוקחים תא מעובר בשלב 8 תאים ובודקים אם יש בו הגן התקין או הפגום.'],
+ ['נשאות: PCR מותנה מוטציות','תחל אחד משלים לאתר המוטציה, והשני לאזור תקין בגן. התחל נצמד רק אם יש מוטציה: יש תוצר = יש מוטציה. אין תוצר = הגן תקין. בודקים כל אחד מהכרומוזומים ההומולוגים, וכך יודעים גם אם האדם נשא.'],
+ ['מחלות זיהומיות','משתמשים בתחלים ספציפיים לנגיף או לחיידק מסוים. אם מתקבלת הגברה, מחולל המחלה נמצא בדגימה.']
+];
+let ui=0;
+function uses(){$('usel').innerHTML=U.map((u,i)=>`<button data-i="${i}" class="${i===ui?'on':''}" aria-pressed="${i===ui}">${u[0]}</button>`).join('');$('usev').innerHTML=`<h3>${U[ui][0]}</h3><p style="margin:0">${U[ui][1]}</p>`}
+$('usel').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ui=+b.dataset.i;uses()}});uses();
+
+/* ===== RT-PCR ===== */
+const rtS=[
+ ['הפקת mRNA','מפיקים מולקולות mRNA מהתאים שרוצים לבדוק, למשל מתאי כבד, שריר ועור.'],
+ ['יצירת cDNA','מוסיפים את האנזים RT (המשעתק במהופך) עם המרכיבים שהוא צריך. הוא בונה לפי ה-mRNA גדיל דנ״א משלים: cDNA.'],
+ ['PCR','מבצעים PCR עם תחלים שמשלימים רק ל-cDNA של הגן שרוצים לבדוק: הפרדת גדילים, היצמדות תחלים והארכה.'],
+ ['ג׳ל','מריצים את התוצרים בג׳ל. פס עבה = הגן מתבטא הרבה. פס דק = מתבטא מעט. אין פס = הגן לא מתבטא בתאים האלה.']
+];
+let rs=0;
+function rt(){
+ let h='';
+ if(rs===0){
+  h+=`<ellipse cx="280" cy="125" rx="236" ry="104" fill="var(--card)" stroke="var(--teal2)" stroke-opacity=".5" stroke-width="3"/><ellipse cx="300" cy="120" rx="70" ry="48" fill="var(--card2)" stroke="var(--teal2)" stroke-opacity=".35" stroke-width="2"/><text x="300" y="125" font-size="14" text-anchor="middle" fill="var(--mut)">גרעין</text><text x="280" y="248" font-size="14" text-anchor="middle" fill="currentColor">תא</text>`;
+  [[110,100],[120,170],[390,160],[400,82],[190,200]].forEach(([x,y],i)=>h+=`<path class="fin" style="animation-delay:${i*.12}s" d="M${x} ${y} q 15 -12 30 0 t 30 0" stroke="#ff3d7f" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+  h+=`<text x="150" y="140" font-size="15" text-anchor="middle" fill="var(--magT)" font-weight="700">mRNA</text>`;
+ }else if(rs===1){
+  h+=`<path d="M60 90 C 140 72, 220 108, 300 90 S 460 72, 500 90" stroke="#ff3d7f" stroke-width="7" fill="none" stroke-linecap="round"/><text x="280" y="60" font-size="15" text-anchor="middle" fill="var(--magT)" font-weight="700">mRNA</text>`;
+  h+=`<rect class="grow" x="60" y="112" width="440" height="9" rx="4" fill="#2bb58a"/><text x="280" y="152" font-size="15" text-anchor="middle" fill="currentColor" font-weight="700">cDNA</text>`;
+  h+=`<g class="mv" style="--dx:-430px;--t:1.4s"><ellipse cx="500" cy="116" rx="26" ry="15" fill="#f5c542"/><text x="500" y="121" font-size="13" text-anchor="middle" fill="#0b3d4a" font-weight="700">RT</text></g>`;
+ }else if(rs===2){
+  for(let i=0;i<8;i++){const x=40+(i%4)*125,y=60+Math.floor(i/4)*90;h+=`<g class="fin" style="animation-delay:${i*.1}s"><rect x="${x}" y="${y}" width="105" height="7" rx="3" fill="#2bb58a"/><rect x="${x}" y="${y+12}" width="105" height="7" rx="3" fill="#2bb58a" opacity=".6"/><rect x="${x}" y="${y}" width="12" height="7" rx="3" fill="#ff3d7f"/><rect x="${x+93}" y="${y+12}" width="12" height="7" rx="3" fill="#ff3d7f"/></g>`}
+  h+=`<text x="280" y="238" font-size="14" text-anchor="middle" fill="currentColor">עותקים רבים של ה-cDNA של הגן הנבדק</text>`;
+ }else{
+  h+=`<rect x="140" y="14" width="280" height="206" rx="14" fill="#1b0f2e"/>`;
+  [['כבד',14,1],['שריר',5,.8],['עור',0,0]].forEach(([n,t,o],i)=>{const x=170+i*85;h+=`<rect x="${x}" y="28" width="56" height="8" rx="2" fill="#07040d"/>`;if(t)h+=`<g class="fin" style="animation-delay:${i*.2}s"><rect x="${x-4}" y="${118-t}" width="64" height="${t*2+4}" rx="6" fill="#ff9a6e" opacity=".22"/><rect x="${x}" y="${120-t/2}" width="56" height="${t}" rx="2" fill="#ffc2a3" opacity="${o}"/></g>`;h+=`<text x="${x+28}" y="244" font-size="14" text-anchor="middle" fill="currentColor">${n}</text>`});
+ }
+ $('rts').innerHTML=h;
+ $('rtt').innerHTML=rtS.map((x,i)=>`<button data-i="${i}" class="${i===rs?'on':''}" aria-pressed="${i===rs}">${i+1}. ${x[0]}</button>`).join('');
+ $('rth').textContent=`שלב ${rs+1}: ${rtS[rs][0]}`;$('rtp').textContent=rtS[rs][1];
+ $('rtn').textContent=rs===3?'מההתחלה':'השלב הבא בתהליך';
+}
+$('rtt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rs=+b.dataset.i;rt()}});
+$('rtn').onclick=()=>{rs=(rs+1)%4;rt()};
+rt();
+
+/* ===== Real-time charts ===== */
+const TH=0.2,F=(c,ct)=>0.02+1/(1+Math.exp(-(c-ct-2.27)/1.5));
+function chart(svg,curves,opt={}){
+ const W=svg.clientWidth||600,H=300,L=42,R=12,Tp=14,B=46;
+ const X=c=>L+(c/40)*(W-L-R),Y=f=>Tp+(1.05-f)/1.05*(H-Tp-B);
+ let h='';
+ for(let c=0;c<=40;c+=5)h+=`<line x1="${X(c)}" x2="${X(c)}" y1="${Tp}" y2="${H-B}" stroke="var(--line)"/><text x="${X(c)}" y="${H-B+18}" font-size="13" text-anchor="middle" fill="var(--mut)">${c}</text>`;
+ h+=`<text x="${(L+W-R)/2}" y="${H-6}" font-size="13" text-anchor="middle" fill="var(--mut)">מספר מחזורי שכפול</text>`;
+ h+=`<text transform="translate(16 ${(Tp+H-B)/2}) rotate(-90)" font-size="13" text-anchor="middle" fill="var(--mut)">עוצמת פלואורסצנציה</text>`;
+ if(opt.cut)h+=`<rect x="${X(opt.cut)}" y="${Tp}" width="${X(40)-X(opt.cut)}" height="${H-Tp-B}" fill="var(--mut)" opacity=".12"/><text x="${(X(opt.cut)+X(40))/2}" y="${H-B-34}" font-size="12" text-anchor="middle" fill="var(--mut)">שלילי</text>`;
+ h+=`<line x1="${L}" x2="${W-R}" y1="${Y(TH)}" y2="${Y(TH)}" stroke="var(--magT)" stroke-dasharray="6 5" stroke-width="1.5"/><text x="${L+4}" y="${Y(TH)-6}" font-size="12" fill="var(--magT)">ערך הסף</text>`;
+ curves.forEach(k=>{
+  let d='';for(let c=0;c<=40;c+=0.25)d+=(c?'L':'M')+X(c).toFixed(1)+' '+Y(F(c,k.ct)).toFixed(1);
+  const op=k.op??1;
+  h+=`<path d="${d}" fill="none" stroke="${k.col}" stroke-width="${k.w}" opacity="${op}" stroke-linecap="round"/>`;
+  if(k.ct<=40){h+=`<circle cx="${X(k.ct)}" cy="${Y(TH)}" r="${k.w>2?6:4}" fill="${k.col}" opacity="${op}"/>`;
+   if(k.lab)h+=`<text x="${X(k.ct)+6}" y="${Y(TH)+20}" font-size="14" fill="${k.col}" font-weight="700" opacity="${op}">${k.lab}</text>`;
+   if(k.drop)h+=`<line x1="${X(k.ct)}" x2="${X(k.ct)}" y1="${Y(TH)}" y2="${H-B}" stroke="${k.col}" stroke-width="1.5"/><text x="${X(k.ct)+6}" y="${H-B-8}" font-size="13" fill="${k.col}" font-weight="700">CT</text>`}
+ });
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+}
+function amp(){
+ const lg=+$('qs').value,ct=40-3.32*lg;
+ chart($('amp'),[{ct,col:'#ff3d7f',w:3.5,drop:1}]);
+ $('qsv').textContent=lg<=2.5?'מעט':lg>=5.5?'הרבה':'בינונית';
+ $('ctv').textContent=ct.toFixed(1);
+ $('ctx').innerHTML='<span>'+(lg>=5.5?'הרבה mRNA בהתחלה: הדגימה מגיעה לערך הסף מוקדם, ולכן ה-CT נמוך.':lg<=2.5?'מעט mRNA בהתחלה: צריך הרבה מחזורים כדי להגיע לערך הסף, ולכן ה-CT גבוה.':'הזיזו את המחוון: ככל שיש יותר mRNA, ה-CT נמוך יותר.')+'</span>';
+}
+$('qs').oninput=amp;
+const P=[{ct:16,t:'CT = 16, נמוך מ-37: חיובי. זה ה-CT הנמוך ביותר, ולכן לנבדק 1 העומס הנגיפי הגבוה ביותר: בדגימה שלו הייתה הכמות הגדולה ביותר של RNA של הנגיף.'},{ct:22,t:'CT = 22, נמוך מ-37: חיובי.'},{ct:27.5,t:'CT = 27.5, נמוך מ-37: חיובי.'},{ct:33,t:'CT = 33, נמוך מ-37: חיובי, אבל עם מעט נגיף יחסית.'},{ct:38.5,t:'CT = 38.5, גבוה מ-37: שלילי. הפלואורסצנציה מגיעה לסף רק אחרי מספר מחזורים גבוה מדי.',bad:1}];
+const PC=['#0f8a6a','#1d6fb8','#8a5cc8','#d97a00','#ff3d7f'];
+let ps=0;
+function cov(){
+ chart($('cov'),P.map((p,i)=>({ct:p.ct,col:PC[i],w:i===ps?3.5:2,op:i===ps?1:.4,lab:String(i+1)})),{cut:37});
+ $('pts').innerHTML=P.map((p,i)=>`<button data-i="${i}" class="${i===ps?'on':''}" aria-pressed="${i===ps}">נבדק ${i+1}</button>`).join('');
+ $('ptx').innerHTML=`<span>${P[ps].t}</span>`;$('ptx').classList.toggle('bad',!!P[ps].bad);
+}
+$('pts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ps=+b.dataset.i;cov()}});
+
+/* ===== detector simulation ===== */
+const DT=['SYBR Green','TaqMan'];
+const DS=[[['95°','הפרדת גדילים'],['50–65°','היצמדות תחלים'],['72°','סינתזת דנ״א']],
+ [['95°','הפרדת גדילים'],['50–65°','היצמדות תחל ו-TaqMan'],['72°','Taq מאריך את התחל'],['72°','Taq מפרק את ה-TaqMan']]];
+const DX=[[
+ 'מולקולות SYBR Green חופשיות בתמיסה. כשהן לא קשורות לדנ״א דו-גדילי הן כמעט לא זוהרות.',
+ 'התחל נצמד לגדיל התבנית. עדיין אין דנ״א דו-גדילי חדש, ולכן כמעט אין אור.',
+ 'Taq בונה גדיל חדש ונוצר דנ״א דו-גדילי. SYBR Green נקשר אליו וזוהר. בכל מחזור יש יותר דנ״א דו-גדילי, ולכן יותר אור. שימו לב: גם התוצר הלא רצוי זוהר!'],[
+ 'ה-TaqMan הוא רצף קצר של דנ״א, ומחוברות אליו שתי מולקולות: R (פלואורסצנטית) ו-Q (מדכאת). כשהן קרובות, Q בולעת את האור של R, ולכן אין אור.',
+ 'התחל נצמד לגדיל התבנית, וה-TaqMan נצמד לרצף המשלים לו, בתוך הגן המבוקש. R עדיין צמודה ל-Q, ולכן עדיין אין אור.',
+ 'Taq מאריך את התחל ובונה גדיל חדש, עד שהוא מגיע ל-TaqMan שחוסם את דרכו. עדיין אין אור.',
+ 'Taq מפרק את ה-TaqMan לחתיכות וממשיך לבנות את הגדיל. R מתנתקת ומתרחקת מ-Q, ולכן היא זוהרת. רק אם ה-TaqMan נצמד, כלומר רק אם הגן המבוקש נמצא, יופיע אור. תוצר לא רצוי לא זוהר.']];
+let dt=1,ds=0;
+const G='#3bdc8a',X0=40,X1=570,YT=214,PRB=[300,440];
+const tpl=()=>{let h=`<rect x="${X0}" y="${YT}" width="${X1-X0}" height="10" rx="4" fill="#8aa3ab"/>`;for(let x=X0+8;x<X1;x+=14)h+=`<line x1="${x}" x2="${x}" y1="${YT}" y2="${YT-7}" stroke="#8aa3ab" stroke-width="3"/>`;return h+`<text x="${(X0+X1)/2}" y="${YT+34}" font-size="14" text-anchor="middle" fill="currentColor">גדיל התבנית</text>`};
+const primer=()=>`<rect x="60" y="${YT-20}" width="70" height="10" rx="4" fill="#ff3d7f"/><text x="95" y="${YT-28}" font-size="13" text-anchor="middle" fill="var(--magT)" font-weight="700">תחל</text>`;
+const glowAt=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r*2}" fill="${G}" opacity=".25" class="pulse"/><circle cx="${x}" cy="${y}" r="${r}" fill="${G}"/>`+[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return `<line x1="${x+c*(r*2.3)}" y1="${y+s*(r*2.3)}" x2="${x+c*(r*3.3)}" y2="${y+s*(r*3.3)}" stroke="${G}" stroke-width="3" stroke-linecap="round" class="pulse"/>`}).join('');
+function dR(x,y,lit){return (lit?glowAt(x,y,14):`<circle cx="${x}" cy="${y}" r="14" fill="${G}" opacity=".35"/>`)+`<text x="${x}" y="${y+5}" font-size="14" text-anchor="middle" fill="#0b3d4a" font-weight="700">R</text>`}
+function dQ(x,y){return `<circle cx="${x}" cy="${y}" r="14" fill="#4a4f55"/><text x="${x}" y="${y+5}" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">Q</text>`}
+function probe(x,y,frag){let h='';const n=(PRB[1]-PRB[0])/14;for(let i=0;i<=n;i++){const bx=x+i*14;h+=frag?`<circle class="mv fout" style="--dx:${(i-n/2)*-6}px;--dy:${20+i%3*8}px;--d:${.9+i*.03}s;--t:.9s" cx="${bx+(i-n/2)*6}" cy="${y-30-(i%3)*14}" r="6" fill="#0f5263"/>`:`<circle cx="${bx}" cy="${y}" r="6" fill="#0f5263"/>`}return h}
+function junk(lit){return `<g><rect x="440" y="26" width="120" height="7" rx="3" fill="#8aa3ab"/><rect x="440" y="38" width="120" height="7" rx="3" fill="#8aa3ab"/>${lit?`<circle cx="470" cy="36" r="12" fill="${G}" opacity=".3"/><circle cx="470" cy="36" r="6" fill="${G}"/><circle cx="530" cy="36" r="12" fill="${G}" opacity=".3"/><circle cx="530" cy="36" r="6" fill="${G}"/>`:''}<text x="500" y="66" font-size="13" text-anchor="middle" fill="currentColor">${lit?'תוצר לא רצוי: זוהר':'תוצר לא רצוי: אין TaqMan, אין אור'}</text></g>`}
+function taq(x,from,t,d){return `<g class="mv" style="--dx:${from-x}px;--t:${t}s;--d:${d||0}s"><ellipse cx="${x}" cy="${YT-28}" rx="28" ry="17" fill="#f5c542" stroke="#c99a12" stroke-width="1.5"/><text x="${x}" y="${YT-23}" font-size="14" text-anchor="middle" fill="#0b3d4a" font-weight="700">Taq</text></g>`}
+const newStrand=(a,b,t,d)=>`<rect class="grow" style="animation-duration:${t}s;animation-delay:${d||0}s" x="${a}" y="${YT-20}" width="${b-a}" height="10" rx="4" fill="#7ff0cc"/>`;
+function det(){
+ let h=tpl(),met=2;const Y=YT-20;
+ if(dt===0){
+  const free=ds<2?[[80,80],[150,130],[230,70],[310,120],[380,90],[200,150],[330,60]]:[[150,110],[300,80]];
+  free.forEach(([x,y])=>h+=`<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${G}" stroke-width="2" opacity=".55"/>`);
+  if(ds===0)h+=`<text x="230" y="40" font-size="14" text-anchor="middle" fill="currentColor">SYBR Green חופשי: כמעט לא זוהר</text>`;
+  if(ds>0)h+=primer();
+  if(ds===2){h+=newStrand(130,X1,1.4);for(let x=160;x<=550;x+=55)h+=`<g class="fin" style="animation-delay:${(x-130)/440*1.4}s"><circle cx="${x}" cy="${YT-5}" r="16" fill="${G}" opacity=".28"/><circle cx="${x}" cy="${YT-5}" r="8" fill="${G}"/></g>`;h+=junk(1);met=85}
+  else met=ds===0?6:8;
+ }else{
+  if(ds===0){
+   h+=probe(PRB[0],110)+dR(PRB[0]-8,82)+dQ(PRB[0]+26,82);
+   h+=`<path d="M${PRB[0]+4} 66 q 8 -14 16 0" stroke="#ff8fb2" stroke-width="2" fill="none"/><text x="${PRB[0]+10}" y="48" font-size="14" text-anchor="middle" fill="currentColor">Q בולעת את האור של R</text><text x="${(PRB[0]+PRB[1])/2}" y="140" font-size="14" text-anchor="middle" fill="currentColor">TaqMan חופשי בתמיסה</text>`;
+  }
+  if(ds>=1)h+=primer();
+  if(ds===1||ds===2){
+   h+=probe(PRB[0],Y+5)+dR(PRB[0]-2,Y-22)+dQ(PRB[0]+28,Y-22);
+   if(ds===1)h+=`<rect x="${PRB[0]-8}" y="${Y-50}" width="${PRB[1]-PRB[0]+16}" height="74" rx="10" fill="none" stroke="#e0b100" stroke-dasharray="5 4"/><text x="${(PRB[0]+PRB[1])/2}" y="${Y-58}" font-size="14" text-anchor="middle" fill="#c49400" font-weight="700">TaqMan על הגן המבוקש</text>`;
+  }
+  if(ds===2){h+=newStrand(130,PRB[0]-8,1.6)+taq(PRB[0]-30,160,1.6);h+=`<text x="${PRB[0]+70}" y="${Y-60}" font-size="14" text-anchor="middle" fill="currentColor">R ליד Q: אין אור</text>`}
+  if(ds===3){
+   h+=`<rect x="130" y="${Y}" width="${PRB[0]-138}" height="10" rx="4" fill="#7ff0cc"/>`+newStrand(PRB[0]-8,X1,2.4,.2);
+   h+=probe(PRB[0],Y+5,1);
+   h+=`<g class="mv" style="--dx:${PRB[0]-2-170}px;--dy:${Y-22-70}px;--d:.5s;--t:1s">${dR(170,70,1)}</g><text class="fin" style="animation-delay:1.4s" x="170" y="130" font-size="14" text-anchor="middle" fill="currentColor" font-weight="700">R רחוקה מ-Q: אור!</text>`;
+   h+=`<g class="mv" style="--dx:${PRB[0]+28-360}px;--dy:${Y-22-80}px;--d:.5s;--t:1s">${dQ(360,80)}</g>`;
+   h+=taq(X1-30,PRB[0]-30,2.4,.2);
+   met=85;
+  }
+  if(ds>=2)h+=junk(0);
+ }
+ $('dsv').innerHTML=h;
+ const stp=DS[dt][ds];
+ $('dtemp').textContent=stp[0];$('dname').textContent=stp[1];$('dtxt').innerHTML=`<span>${DX[dt][ds]}</span>`;
+ $('dmet').style.width=met+'%';
+ $('dtype').innerHTML=DT.map((n,i)=>`<button data-i="${i}" class="${i===dt?'on':''}" aria-pressed="${i===dt}">${n}</button>`).join('');
+ $('dsteps').innerHTML=DS[dt].map((n,i)=>`<button data-i="${i}" class="${i===ds?'on':''}" aria-pressed="${i===ds}">${i+1}. ${n[1]}</button>`).join('');
+ const last=ds===DS[dt].length-1;
+ $('dnext').textContent=last?(dt===0?'עכשיו TaqMan':'עכשיו SYBR Green'):'השלב הבא בהדמיה';
+}
+$('dtype').addEventListener('click',e=>{const b=e.target.closest('button');if(b){dt=+b.dataset.i;ds=0;det()}});
+$('dsteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ds=+b.dataset.i;det()}});
+$('dnext').onclick=()=>{if(ds<DS[dt].length-1)ds++;else{dt=1-dt;ds=0}det()};
+$('dagain').onclick=()=>{$('dsv').innerHTML='';requestAnimationFrame(det)};
+
+/* ===== quiz ===== */
+const Q=[
+ ['מה תפקיד התחלים ב-PCR?',['לפרק את הדנ״א','לקבוע איזה מקטע ישוכפל ולאפשר לפולימראז להתחיל','לבלום שינויי pH','לצבוע את התוצר'],1,'התחלים נצמדים לרצף המשלים להם בקצוות המקטע, והפולימראז מאריך אותם.'],
+ ['כיצד נפרדים גדילי הדנ״א ב-PCR?',['בעזרת האנזים הליקאז','בחימום ל-95°','בעזרת יוני מגנזיום','בעזרת התחלים'],1,'בתא הליקאז מפריד את הגדילים. במבחנה עושים זאת בחימום.'],
+ ['מדוע משתמשים בדנ״א פולימראז מסוג Taq?',['הוא זול יותר','הוא עמיד לחום ולא נהרס ב-95°','הוא מתקן טעויות','הוא לא צריך תחלים'],1,'Taq הופק מחיידקים שחיים במעיינות חמים. פולימראז רגיל היה נהרס כבר במחזור הראשון.'],
+ ['מתחילים מ-5 עותקים ומבצעים 10 מחזורים. כמה עותקים יתקבלו בתנאים אופטימליים?',['50','1,024','5,120','100,000'],2,'a × 2ⁿ = 5 × 2¹⁰ = 5 × 1,024 = 5,120.'],
+ ['מה קובע את גודל המקטע המשוכפל?',['מספר המחזורים','המרחק בין אתרי ההיצמדות של שני התחלים','הטמפרטורה','כמות הנוקלאוטידים'],1,'התחלים מתוכננים כך שייצמדו במרחק מוגדר זה מזה. המרחק הזה הוא גודל המקטע.'],
+ ['איזו מהבאות היא מגבלה של PCR?',['צריך הרבה דנ״א בהתחלה','צריך להכיר את הרצפים בקצוות המקטע','התהליך לוקח שבועות','אפשר להגביר רק דנ״א של חיידקים'],1,'בלי לדעת את הרצפים בקצוות, אי אפשר לתכנן תחלים מתאימים.'],
+ ['על מה מתבססת בדיקת אבהות ב-PCR?',['על גנים זהים בכל בני האדם','על STR: רצפים קצרים שחוזרים, שמספר החזרות שלהם שונה בין אנשים','על כמות ה-mRNA','על סוג הדם'],1,'הילד מקבל עותק אחד מהאם ואחד מהאב, ולכן כל פס שלו צריך להופיע אצל אחד מהם.'],
+ ['ב-PCR מותנה מוטציות התקבל פס בג׳ל. מה המסקנה?',['הגן תקין','יש מוטציה, כי התחל שמשלים לאתר המוטציה נצמד','הבדיקה נכשלה','אין דנ״א בדגימה'],1,'תחל אחד משלים לאתר המוטציה. תוצר מתקבל רק אם המוטציה קיימת.'],
+ ['למה אי אפשר לבצע PCR רגיל ישירות על mRNA?',['כי mRNA גדול מדי','כי Taq בונה דנ״א רק לפי תבנית של דנ״א, וצריך קודם ליצור cDNA בעזרת RT','כי mRNA דו-גדילי','כי אין לו נוקלאוטידים'],1,'האנזים המשעתק במהופך (RT) הופך את ה-mRNA ל-cDNA, ואותו אפשר להגביר.'],
+ ['ב-RT-PCR התקבל פס עבה בתאי כבד ופס דק בתאי שריר. מה המסקנה?',['בכבד יש יותר דנ״א','הגן מתבטא יותר בתאי הכבד','הגן לא מתבטא בכבד','הבדיקה נכשלה'],1,'הדנ״א זהה בשני סוגי התאים. פס עבה יותר מעיד על יותר mRNA של הגן, כלומר ביטוי גבוה יותר.'],
+ ['מה מציין ערך CT נמוך ב-Real-Time PCR?',['שהיה מעט mRNA בדגימה','שהייתה כמות גדולה של mRNA בדגימה','שהבדיקה שלילית','שהמכשיר תקול'],1,'עם יותר mRNA בהתחלה, מגיעים לערך הסף אחרי פחות מחזורים.'],
+ ['בבדיקת קורונה, ערך ה-CT המבדיל הוא 37. לנבדק התקבל CT של 39. מה התוצאה?',['חיובית, עם עומס נגיפי גבוה','שלילית','חיובית, עם עומס נגיפי נמוך','אי אפשר לדעת'],1,'CT גבוה מ-37 נחשב שלילי.'],
+ ['איזה גלאי נקשר רק לרצף של הגן המבוקש?',['SYBR Green','TaqMan','אתידיום ברומיד','שניהם'],1,'TaqMan משלים לרצף מסוים. SYBR Green נקשר לכל דנ״א דו-גדילי.'],
+ ['למה Real-Time PCR מתאים לבדיקת הרבה דגימות של נגיף RNA, ולא RT-PCR רגיל?',['כי הוא זול יותר','כי אין צורך להריץ ג׳ל: המכשיר מודד את הפלואורסצנציה במהלך התהליך','כי הוא לא צריך RT','כי הוא בודק דנ״א'],1,'ב-RT-PCR צריך להריץ ג׳ל בסוף, וזה לוקח זמן ומשאבים.'],
+ ['כדי להשוות ביטוי של גן בין שתי דגימות ב-Real-Time PCR, חשוב ש:',['ייעשו מספר מחזורים שונה','תוכנס לכל מבחנה אותה כמות כוללת של cDNA','ישתמשו בתחלים שונים','הטמפרטורות יהיו שונות'],1,'רק אם הכמות ההתחלתית שווה, הבדל ב-CT משקף הבדל בביטוי הגן.']
+];
+Q.forEach((q,i)=>{const r=[2,0,3,1,0,2,3,1,2,0,3,0,2,3,1][i],c=q[1][q[2]];q[1]=q[1].slice(r).concat(q[1].slice(0,r));q[2]=q[1].indexOf(c)});
+const LET='אבגד';
+let ans={},qi=0;
+function quiz(){
+ $('qdots').innerHTML=Q.map((q,i)=>`<button data-j="${i}" class="${ans[i]===undefined?'':ans[i]===q[2]?'r':'w'}${i===qi?' on':''}" aria-label="שאלה ${i+1}">${i+1}</button>`).join('');
+ const z=$('qz');
+ if(qi>=Q.length){const r=Object.entries(ans).filter(([i,a])=>Q[i][2]===a).length,k=Object.keys(ans).length;
+  z.innerHTML=`<div class="card"><div class="big">${r} מתוך ${Q.length}</div><p style="margin-top:10px">${k<Q.length?`ענית על ${k} שאלות. אפשר לחזור לשאלות שדילגת עליהן דרך העיגולים שלמעלה.`:r===Q.length?'מצוין! ענית נכון על הכול.':r>=Q.length*.7?'כל הכבוד! כדאי לעבור שוב על השאלות האדומות.':'כדאי לחזור למסכים הקודמים ולנסות שוב.'}</p><div class="ctrl"><button class="btn pri" id="qr">התחלה מחדש</button></div></div>`;return}
+ const q=Q[qi],a=ans[qi];
+ z.innerHTML=`<div style="color:var(--mut)">שאלה ${qi+1} מתוך ${Q.length}</div><p class="qq">${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-o="${j}" ${a!==undefined?'disabled':''} class="${a===undefined?'':j===q[2]?'right':j===a?'wrong':''}"><span class="L">${LET[j]}</span><span>${o}</span></button>`).join('')}</div>${a!==undefined?`<p class="res ex${a===q[2]?'':' bad'}"><span><b>${a===q[2]?'נכון.':'לא נכון.'}</b> ${q[3]}</span></p>`:''}<div class="ctrl"><button class="btn" id="qp" ${qi?'':'disabled'}>שאלה קודמת</button><button class="btn pri" id="qn">${qi===Q.length-1?'לציון':'שאלה הבאה'}</button></div>`;
+}
+$('qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.o!==undefined)ans[qi]=+b.dataset.o;else if(b.id==='qn')qi++;else if(b.id==='qp')qi--;else if(b.id==='qr'){ans={};qi=0}quiz()});
+$('qdots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qi=+b.dataset.j;quiz()}});
+quiz();
+
+/* ===== screens and chapter progress ===== */
+const S=[...document.querySelectorAll('.scr')],CH=['PCR','RT-PCR','Real-Time PCR','סיכום'];
+const seen=new Set();let cur=0;
+$('prog').innerHTML=CH.map((c,k)=>{const idx=S.map((s,i)=>+s.dataset.ch===k?i:-1).filter(i=>i>=0);return `<div class="ch" data-k="${k}" style="flex:${idx.length+1}"><span class="chn">${c}</span><div class="segs">${idx.map(i=>`<button data-i="${i}" aria-label="${S[i].dataset.title}" title="${S[i].dataset.title}"></button>`).join('')}</div></div>`}).join('');
+const SEG=[...document.querySelectorAll('.segs button')].sort((a,b)=>a.dataset.i-b.dataset.i);
+function show(i,push){
+ cur=Math.max(0,Math.min(S.length-1,i));seen.add(cur);
+ S.forEach((x,k)=>x.classList.toggle('on',k===cur));
+ SEG.forEach((b,k)=>{b.classList.toggle('on',k===cur);b.classList.toggle('seen',seen.has(k)&&k!==cur);b.setAttribute('aria-current',k===cur?'step':'false')});
+ document.querySelectorAll('.ch').forEach(c=>c.classList.toggle('cur',+c.dataset.k===+S[cur].dataset.ch));
+ $('count').textContent=`${cur+1} / ${S.length}`;
+ $('prv').disabled=cur===0;$('nxt').disabled=cur===S.length-1;
+ $('nxtt').textContent=cur<S.length-1?`: ${S[cur+1].dataset.title}`:'';
+ if(push&&location.hash!=='#'+S[cur].id)history.pushState(null,'','#'+S[cur].id);
+ window.scrollTo(0,0);
+ const id=S[cur].id;
+ if(id==='growth')growth();if(id==='qpcr')amp();if(id==='covid')cov();if(id==='detect')det();
+ S[cur].querySelector('h1,h2')?.focus({preventScroll:true});
+}
+const fromHash=()=>{const k=S.findIndex(x=>'#'+x.id===location.hash);return k<0?0:k};
+$('nxt').onclick=()=>show(cur+1,1);$('prv').onclick=()=>show(cur-1,1);
+$('prog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,1)});
+addEventListener('popstate',()=>show(fromHash()));addEventListener('hashchange',()=>show(fromHash()));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')show(cur+1,1);if(e.key==='ArrowRight')show(cur-1,1)});
+const roW=new ResizeObserver(()=>{const id=S[cur].id;if(id==='growth')growth();if(id==='qpcr')amp();if(id==='covid')cov()});roW.observe(document.body);
+show(fromHash());
+}
+</script>
+</body>
+</html>
